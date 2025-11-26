@@ -23,6 +23,7 @@ pub struct CreateCategoryRequest {
 pub struct Course {
     pub id: String,
     pub instructor_id: String,
+    pub category_id: Option<String>,
     pub title: String,
     pub slug: String,
     pub description: Option<String>,
@@ -39,6 +40,7 @@ pub struct Course {
 pub struct CreateCourseRequest {
     #[validate(length(min = 5))]
     pub title: String,
+    pub category_id: Option<String>,
     pub description: Option<String>,
     pub price: Option<f64>,
     pub level: Option<String>,
@@ -49,6 +51,7 @@ pub struct CreateCourseRequest {
 #[derive(Debug, Deserialize, Validate, ToSchema)]
 pub struct UpdateCourseRequest {
     pub title: Option<String>,
+    pub category_id: Option<String>,
     pub description: Option<String>,
     pub price: Option<f64>,
     pub level: Option<String>,

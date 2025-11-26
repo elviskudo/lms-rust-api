@@ -1,2 +1,3 @@
 /target
 .env
+error_log*.txt

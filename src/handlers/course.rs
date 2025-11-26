@@ -36,7 +36,7 @@ pub async fn create_course(
     let slug = req.title.to_lowercase().replace(" ", "-") + "-" + &Uuid::new_v4().to_string()[..8];
 
     sqlx::query(
-        "INSERT INTO courses (id, instructor_id, title, slug, description, price, level, language, thumbnail_url) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)"
+        "INSERT INTO courses (id, instructor_id, title, slug, description, price, level, language, thumbnail_url, category_id) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)"
     )
     .bind(&course_id)
     .bind(&instructor_id)
@@ -47,6 +47,7 @@ pub async fn create_course(
     .bind(&req.level)
     .bind(&req.language)
     .bind(&req.thumbnail_url)
+    .bind(&req.category_id)
     .execute(pool.get_ref())
     .await
     .map_err(|_| AppError::InternalServerError)?;
@@ -178,8 +179,9 @@ pub async fn update_course(
         language = COALESCE($5, language),
         thumbnail_url = COALESCE($6, thumbnail_url),
         is_published = COALESCE($7, is_published),
+        category_id = COALESCE($8, category_id),
         updated_at = CURRENT_TIMESTAMP
-        WHERE id = $8"
+        WHERE id = $9"
     )
     .bind(&req.title)
     .bind(&req.description)
@@ -188,6 +190,7 @@ pub async fn update_course(
     .bind(&req.language)
     .bind(&req.thumbnail_url)
     .bind(&req.is_published)
+    .bind(&req.category_id)
     .bind(&course_id)
     .execute(pool.get_ref())
     .await

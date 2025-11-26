@@ -30,7 +30,15 @@ use utoipa_swagger_ui::SwaggerUi;
         handlers::curriculum::create_lecture,
         handlers::curriculum::get_course_curriculum,
         handlers::public_course::get_public_courses,
-        handlers::public_course::get_public_course_details
+        handlers::public_course::get_public_course_details,
+        handlers::enrollment::enroll_course,
+        handlers::enrollment::get_my_courses,
+        handlers::progress::mark_lecture_complete,
+        handlers::progress::get_course_progress,
+        handlers::review::create_review,
+        handlers::review::get_course_reviews,
+        handlers::order::create_order,
+        handlers::order::complete_order
     ),
     components(
         schemas(
@@ -48,7 +56,17 @@ use utoipa_swagger_ui::SwaggerUi;
             models::curriculum::UpdateSectionRequest,
             models::curriculum::Lecture,
             models::curriculum::CreateLectureRequest,
-            models::curriculum::UpdateLectureRequest
+            models::curriculum::UpdateLectureRequest,
+            models::enrollment::Enrollment,
+            models::enrollment::EnrollmentResponse,
+            models::progress::LectureCompletion,
+            models::progress::CourseProgress,
+            models::review::Review,
+            models::review::CreateReviewRequest,
+            models::review::CourseListing,
+            models::review::PagedResponse<models::review::CourseListing>,
+            models::order::Order,
+            models::order::CreateOrderRequest
         )
     ),
     tags(
@@ -57,7 +75,10 @@ use utoipa_swagger_ui::SwaggerUi;
         (name = "Categories", description = "Category management endpoints"),
         (name = "Courses", description = "Course management endpoints"),
         (name = "Curriculum", description = "Curriculum management endpoints"),
-        (name = "Marketplace", description = "Public marketplace endpoints")
+        (name = "Marketplace", description = "Public marketplace endpoints"),
+        (name = "Enrollment", description = "Enrollment endpoints"),
+        (name = "Progress", description = "Progress tracking endpoints"),
+        (name = "Orders", description = "Order management endpoints")
     ),
     security(
         ("jwt" = [])
@@ -102,6 +123,10 @@ async fn main() -> std::io::Result<()> {
             .configure(routes::course::config)
             .configure(routes::curriculum::config)
             .configure(routes::public_course::config)
+            .configure(routes::enrollment::config)
+            .configure(routes::progress::config)
+            .configure(routes::review::config)
+            .configure(routes::order::config)
             .service(
                 SwaggerUi::new("/swagger-ui/{_:.*}")
                     .url("/api-docs/openapi.json", ApiDoc::openapi()),
