@@ -1,0 +1,53 @@
+[package]
+name = "lms-rust-api"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Web Framework
+actix-web = "4.4"
+actix-cors = "0.6"
+actix-rt = "2.9"
+
+# Async Runtime
+tokio = { version = "1.35", features = ["full"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Database
+sqlx = { version = "0.7", features = ["runtime-tokio-rustls", "sqlite", "uuid", "chrono", "macros"] }
+
+# Caching
+redis = { version = "0.24", features = ["tokio-comp"] }
+
+# Environment
+dotenvy = "0.15"
+
+# Utilities
+uuid = { version = "1.6", features = ["serde", "v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+log = "0.4"
+env_logger = "0.10"
+thiserror = "1.0"
+anyhow = "1.0"
+validator = { version = "0.16", features = ["derive"] }
+derive_more = { version = "1.0", features = ["display", "error", "from"] }
+
+# Authentication
+argon2 = "0.5"
+jsonwebtoken = "9.2"
+rand = "0.8"
+# Pin base64ct to avoid edition 2024 requirement
+base64ct = "=1.6.0"
+# Pin home to avoid edition 2024 requirement
+home = "=0.5.9"
+
+# Documentation
+utoipa = { version = "4.1", features = ["actix_extras"] }
+utoipa-swagger-ui = { version = "5.0", features = ["actix-web"] }
+
+# HTTP Client (for Cloudinary)
+reqwest = { version = "0.11", features = ["json", "multipart"] }
+futures = "0.3.31"

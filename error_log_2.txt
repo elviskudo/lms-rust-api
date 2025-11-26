@@ -1,0 +1,197 @@
+    Checking lms-rust-api v0.1.0 (/Users/elviskudo/Sites/lms-rust-api)
+error[E0433]: failed to resolve: could not find `__path_create_section` in `curriculum`
+  --> src/main.rs:17:10
+   |
+17 | #[derive(OpenApi)]
+   |          ^^^^^^^ could not find `__path_create_section` in `curriculum`
+   |
+   = note: this error originates in the derive macro `OpenApi` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0433]: failed to resolve: could not find `__path_create_lecture` in `curriculum`
+  --> src/main.rs:17:10
+   |
+17 | #[derive(OpenApi)]
+   |          ^^^^^^^ could not find `__path_create_lecture` in `curriculum`
+   |
+   = note: this error originates in the derive macro `OpenApi` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0433]: failed to resolve: could not find `__path_get_course_curriculum` in `curriculum`
+  --> src/main.rs:17:10
+   |
+17 | #[derive(OpenApi)]
+   |          ^^^^^^^ could not find `__path_get_course_curriculum` in `curriculum`
+   |
+   = note: this error originates in the derive macro `OpenApi` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unused import: `crate::config::Config`
+ --> src/handlers/auth.rs:9:5
+  |
+9 | use crate::config::Config;
+  |     ^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `HttpMessage`
+ --> src/handlers/category.rs:1:47
+  |
+1 | use actix_web::{web, HttpResponse, Responder, HttpMessage};
+  |                                               ^^^^^^^^^^^
+
+warning: unused import: `uuid::Uuid`
+ --> src/handlers/category.rs:3:5
+  |
+3 | use uuid::Uuid;
+  |     ^^^^^^^^^^
+
+warning: unused import: `validator::Validate`
+ --> src/handlers/category.rs:4:5
+  |
+4 | use validator::Validate;
+  |     ^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `CreateCategoryRequest`
+ --> src/handlers/category.rs:5:39
+  |
+5 | use crate::models::course::{Category, CreateCategoryRequest};
+  |                                       ^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::services::auth::Claims`
+ --> src/handlers/category.rs:8:5
+  |
+8 | use crate::services::auth::Claims;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `HttpMessage` and `Responder`
+ --> src/handlers/course.rs:1:36
+  |
+1 | use actix_web::{web, HttpResponse, Responder, HttpMessage};
+  |                                    ^^^^^^^^^  ^^^^^^^^^^^
+
+warning: unused import: `uuid::Uuid`
+ --> src/handlers/course.rs:3:5
+  |
+3 | use uuid::Uuid;
+  |     ^^^^^^^^^^
+
+warning: unused import: `validator::Validate`
+ --> src/handlers/course.rs:4:5
+  |
+4 | use validator::Validate;
+  |     ^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `CreateCourseRequest` and `UpdateCourseRequest`
+ --> src/handlers/course.rs:5:37
+  |
+5 | use crate::models::course::{Course, CreateCourseRequest, UpdateCourseRequest};
+  |                                     ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::services::auth::Claims`
+ --> src/handlers/course.rs:6:5
+  |
+6 | use crate::services::auth::Claims;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `HttpMessage` and `Responder`
+ --> src/handlers/curriculum.rs:1:36
+  |
+1 | use actix_web::{web, HttpResponse, Responder, HttpMessage};
+  |                                    ^^^^^^^^^  ^^^^^^^^^^^
+
+warning: unused import: `uuid::Uuid`
+ --> src/handlers/curriculum.rs:3:5
+  |
+3 | use uuid::Uuid;
+  |     ^^^^^^^^^^
+
+warning: unused import: `validator::Validate`
+ --> src/handlers/curriculum.rs:4:5
+  |
+4 | use validator::Validate;
+  |     ^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `CreateLectureRequest`, `CreateSectionRequest`, and `Lecture`
+ --> src/handlers/curriculum.rs:5:42
+  |
+5 | use crate::models::curriculum::{Section, Lecture, CreateSectionRequest, CreateLectureRequest};
+  |                                          ^^^^^^^  ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::models::course::Course`
+ --> src/handlers/curriculum.rs:6:5
+  |
+6 | use crate::models::course::Course;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::services::auth::Claims`
+ --> src/handlers/curriculum.rs:7:5
+  |
+7 | use crate::services::auth::Claims;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `reqwest::Client`
+ --> src/services/cloudinary.rs:1:5
+  |
+1 | use reqwest::Client;
+  |     ^^^^^^^^^^^^^^^
+
+error[E0599]: no function or associated item named `create_jwt` found for struct `AuthService` in the current scope
+  --> src/handlers/auth.rs:66:30
+   |
+66 |     let token = AuthService::create_jwt(&user.id, &user.role).map_err(|_| AppError::InternalServerError)?;
+   |                              ^^^^^^^^^^ function or associated item not found in `AuthService`
+   |
+  ::: src/services/auth.rs:21:1
+   |
+21 | pub struct AuthService;
+   | ---------------------- function or associated item `create_jwt` not found for this struct
+   |
+help: there is an associated function `generate_jwt` with a similar name
+   |
+66 |     let token = AuthService::generate_jwt(&user.id, &user.role).map_err(|_| AppError::InternalServerError)?;
+   |                              ~~~~~~~~~~~~
+
+error[E0599]: no function or associated item named `create_jwt` found for struct `AuthService` in the current scope
+   --> src/handlers/auth.rs:102:30
+    |
+102 |     let token = AuthService::create_jwt(&user.id, &user.role).map_err(|_| AppError::InternalServerError)?;
+    |                              ^^^^^^^^^^ function or associated item not found in `AuthService`
+    |
+   ::: src/services/auth.rs:21:1
+    |
+21  | pub struct AuthService;
+    | ---------------------- function or associated item `create_jwt` not found for this struct
+    |
+help: there is an associated function `generate_jwt` with a similar name
+    |
+102 |     let token = AuthService::generate_jwt(&user.id, &user.role).map_err(|_| AppError::InternalServerError)?;
+    |                              ~~~~~~~~~~~~
+
+warning: unused variable: `cat_id`
+  --> src/handlers/public_course.rs:43:17
+   |
+43 |     if let Some(cat_id) = &query.category_id {
+   |                 ^^^^^^ help: if this is intentional, prefix it with an underscore: `_cat_id`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `image_data`
+  --> src/services/cloudinary.rs:14:31
+   |
+14 |     pub async fn upload_image(image_data: &[u8], cloudinary_url: &str) -> Result<String, AppError> {
+   |                               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_image_data`
+
+warning: unused variable: `api_key`
+  --> src/services/cloudinary.rs:28:13
+   |
+28 |         let api_key = creds[0];
+   |             ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_api_key`
+
+warning: unused variable: `api_secret`
+  --> src/services/cloudinary.rs:29:13
+   |
+29 |         let api_secret = creds[1];
+   |             ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_api_secret`
+
+Some errors have detailed explanations: E0433, E0599.
+For more information about an error, try `rustc --explain E0433`.
+warning: `lms-rust-api` (bin "lms-rust-api") generated 22 warnings
+error: could not compile `lms-rust-api` (bin "lms-rust-api") due to 5 previous errors; 22 warnings emitted

@@ -1,0 +1,824 @@
+    Checking lms-rust-api v0.1.0 (/Users/elviskudo/Sites/lms-rust-api)
+error: cannot find derive macro `Serialize` in this scope
+ --> src/models/course.rs:3:17
+  |
+3 | #[derive(Debug, Serialize, Deserialize, FromRow, ToSchema)]
+  |                 ^^^^^^^^^
+  |
+help: consider importing this derive macro
+  |
+1 + use serde::Serialize;
+  |
+
+error: cannot find derive macro `Deserialize` in this scope
+ --> src/models/course.rs:3:28
+  |
+3 | #[derive(Debug, Serialize, Deserialize, FromRow, ToSchema)]
+  |                            ^^^^^^^^^^^
+  |
+help: consider importing this derive macro
+  |
+1 + use serde::Deserialize;
+  |
+
+error: cannot find derive macro `FromRow` in this scope
+ --> src/models/course.rs:3:41
+  |
+3 | #[derive(Debug, Serialize, Deserialize, FromRow, ToSchema)]
+  |                                         ^^^^^^^
+  |
+help: consider importing this derive macro
+  |
+1 + use sqlx::FromRow;
+  |
+
+error: cannot find derive macro `Deserialize` in this scope
+  --> src/models/course.rs:11:17
+   |
+11 | #[derive(Debug, Deserialize, Validate, ToSchema)]
+   |                 ^^^^^^^^^^^
+   |
+help: consider importing this derive macro
+   |
+1  + use serde::Deserialize;
+   |
+
+error: cannot find derive macro `Validate` in this scope
+  --> src/models/course.rs:11:30
+   |
+11 | #[derive(Debug, Deserialize, Validate, ToSchema)]
+   |                              ^^^^^^^^
+   |
+help: consider importing this derive macro
+   |
+1  + use validator::Validate;
+   |
+
+error: cannot find attribute `validate` in this scope
+  --> src/models/course.rs:13:7
+   |
+13 |     #[validate(length(min = 1))]
+   |       ^^^^^^^^
+
+error: cannot find derive macro `Serialize` in this scope
+  --> src/models/course.rs:18:17
+   |
+18 | #[derive(Debug, Serialize, Deserialize, FromRow, ToSchema)]
+   |                 ^^^^^^^^^
+   |
+help: consider importing this derive macro
+   |
+1  + use serde::Serialize;
+   |
+
+error: cannot find derive macro `Deserialize` in this scope
+  --> src/models/course.rs:18:28
+   |
+18 | #[derive(Debug, Serialize, Deserialize, FromRow, ToSchema)]
+   |                            ^^^^^^^^^^^
+   |
+help: consider importing this derive macro
+   |
+1  + use serde::Deserialize;
+   |
+
+error: cannot find derive macro `FromRow` in this scope
+  --> src/models/course.rs:18:41
+   |
+18 | #[derive(Debug, Serialize, Deserialize, FromRow, ToSchema)]
+   |                                         ^^^^^^^
+   |
+help: consider importing this derive macro
+   |
+1  + use sqlx::FromRow;
+   |
+
+error: cannot find derive macro `Deserialize` in this scope
+  --> src/models/course.rs:34:17
+   |
+34 | #[derive(Debug, Deserialize, Validate, ToSchema)]
+   |                 ^^^^^^^^^^^
+   |
+help: consider importing this derive macro
+   |
+1  + use serde::Deserialize;
+   |
+
+error: cannot find derive macro `Validate` in this scope
+  --> src/models/course.rs:34:30
+   |
+34 | #[derive(Debug, Deserialize, Validate, ToSchema)]
+   |                              ^^^^^^^^
+   |
+help: consider importing this derive macro
+   |
+1  + use validator::Validate;
+   |
+
+error: cannot find attribute `validate` in this scope
+  --> src/models/course.rs:36:7
+   |
+36 |     #[validate(length(min = 5))]
+   |       ^^^^^^^^
+
+error: cannot find derive macro `Deserialize` in this scope
+  --> src/models/course.rs:45:17
+   |
+45 | #[derive(Debug, Deserialize, Validate, ToSchema)]
+   |                 ^^^^^^^^^^^
+   |
+help: consider importing this derive macro
+   |
+1  + use serde::Deserialize;
+   |
+
+error: cannot find derive macro `Validate` in this scope
+  --> src/models/course.rs:45:30
+   |
+45 | #[derive(Debug, Deserialize, Validate, ToSchema)]
+   |                              ^^^^^^^^
+   |
+help: consider importing this derive macro
+   |
+1  + use validator::Validate;
+   |
+
+error: cannot find derive macro `Serialize` in this scope
+ --> src/models/curriculum.rs:3:17
+  |
+3 | #[derive(Debug, Serialize, Deserialize, FromRow, ToSchema)]
+  |                 ^^^^^^^^^
+  |
+help: consider importing this derive macro
+  |
+1 + use serde::Serialize;
+  |
+
+error: cannot find derive macro `Deserialize` in this scope
+ --> src/models/curriculum.rs:3:28
+  |
+3 | #[derive(Debug, Serialize, Deserialize, FromRow, ToSchema)]
+  |                            ^^^^^^^^^^^
+  |
+help: consider importing this derive macro
+  |
+1 + use serde::Deserialize;
+  |
+
+error: cannot find derive macro `FromRow` in this scope
+ --> src/models/curriculum.rs:3:41
+  |
+3 | #[derive(Debug, Serialize, Deserialize, FromRow, ToSchema)]
+  |                                         ^^^^^^^
+  |
+help: consider importing this derive macro
+  |
+1 + use sqlx::FromRow;
+  |
+
+error: cannot find derive macro `Deserialize` in this scope
+  --> src/models/curriculum.rs:11:17
+   |
+11 | #[derive(Debug, Deserialize, Validate, ToSchema)]
+   |                 ^^^^^^^^^^^
+   |
+help: consider importing this derive macro
+   |
+1  + use serde::Deserialize;
+   |
+
+error: cannot find derive macro `Validate` in this scope
+  --> src/models/curriculum.rs:11:30
+   |
+11 | #[derive(Debug, Deserialize, Validate, ToSchema)]
+   |                              ^^^^^^^^
+   |
+help: consider importing this derive macro
+   |
+1  + use validator::Validate;
+   |
+
+error: cannot find attribute `validate` in this scope
+  --> src/models/curriculum.rs:14:7
+   |
+14 |     #[validate(length(min = 1))]
+   |       ^^^^^^^^
+
+error: cannot find derive macro `Deserialize` in this scope
+  --> src/models/curriculum.rs:19:17
+   |
+19 | #[derive(Debug, Deserialize, Validate, ToSchema)]
+   |                 ^^^^^^^^^^^
+   |
+help: consider importing this derive macro
+   |
+1  + use serde::Deserialize;
+   |
+
+error: cannot find derive macro `Validate` in this scope
+  --> src/models/curriculum.rs:19:30
+   |
+19 | #[derive(Debug, Deserialize, Validate, ToSchema)]
+   |                              ^^^^^^^^
+   |
+help: consider importing this derive macro
+   |
+1  + use validator::Validate;
+   |
+
+error: cannot find derive macro `Serialize` in this scope
+  --> src/models/curriculum.rs:25:17
+   |
+25 | #[derive(Debug, Serialize, Deserialize, FromRow, ToSchema)]
+   |                 ^^^^^^^^^
+   |
+help: consider importing this derive macro
+   |
+1  + use serde::Serialize;
+   |
+
+error: cannot find derive macro `Deserialize` in this scope
+  --> src/models/curriculum.rs:25:28
+   |
+25 | #[derive(Debug, Serialize, Deserialize, FromRow, ToSchema)]
+   |                            ^^^^^^^^^^^
+   |
+help: consider importing this derive macro
+   |
+1  + use serde::Deserialize;
+   |
+
+error: cannot find derive macro `FromRow` in this scope
+  --> src/models/curriculum.rs:25:41
+   |
+25 | #[derive(Debug, Serialize, Deserialize, FromRow, ToSchema)]
+   |                                         ^^^^^^^
+   |
+help: consider importing this derive macro
+   |
+1  + use sqlx::FromRow;
+   |
+
+error: cannot find derive macro `Deserialize` in this scope
+  --> src/models/curriculum.rs:37:17
+   |
+37 | #[derive(Debug, Deserialize, Validate, ToSchema)]
+   |                 ^^^^^^^^^^^
+   |
+help: consider importing this derive macro
+   |
+1  + use serde::Deserialize;
+   |
+
+error: cannot find derive macro `Validate` in this scope
+  --> src/models/curriculum.rs:37:30
+   |
+37 | #[derive(Debug, Deserialize, Validate, ToSchema)]
+   |                              ^^^^^^^^
+   |
+help: consider importing this derive macro
+   |
+1  + use validator::Validate;
+   |
+
+error: cannot find attribute `validate` in this scope
+  --> src/models/curriculum.rs:40:7
+   |
+40 |     #[validate(length(min = 1))]
+   |       ^^^^^^^^
+
+error: cannot find derive macro `Deserialize` in this scope
+  --> src/models/curriculum.rs:49:17
+   |
+49 | #[derive(Debug, Deserialize, Validate, ToSchema)]
+   |                 ^^^^^^^^^^^
+   |
+help: consider importing this derive macro
+   |
+1  + use serde::Deserialize;
+   |
+
+error: cannot find derive macro `Validate` in this scope
+  --> src/models/curriculum.rs:49:30
+   |
+49 | #[derive(Debug, Deserialize, Validate, ToSchema)]
+   |                              ^^^^^^^^
+   |
+help: consider importing this derive macro
+   |
+1  + use validator::Validate;
+   |
+
+error[E0433]: failed to resolve: could not find `__path_create_section` in `curriculum`
+  --> src/main.rs:17:10
+   |
+17 | #[derive(OpenApi)]
+   |          ^^^^^^^ could not find `__path_create_section` in `curriculum`
+   |
+   = note: this error originates in the derive macro `OpenApi` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0433]: failed to resolve: could not find `__path_create_lecture` in `curriculum`
+  --> src/main.rs:17:10
+   |
+17 | #[derive(OpenApi)]
+   |          ^^^^^^^ could not find `__path_create_lecture` in `curriculum`
+   |
+   = note: this error originates in the derive macro `OpenApi` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0433]: failed to resolve: could not find `__path_get_course_curriculum` in `curriculum`
+  --> src/main.rs:17:10
+   |
+17 | #[derive(OpenApi)]
+   |          ^^^^^^^ could not find `__path_get_course_curriculum` in `curriculum`
+   |
+   = note: this error originates in the derive macro `OpenApi` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0412]: cannot find type `DateTime` in this scope
+  --> src/models/course.rs:30:28
+   |
+30 |     pub created_at: Option<DateTime<Utc>>,
+   |                            ^^^^^^^^ not found in this scope
+   |
+help: consider importing one of these structs
+   |
+1  + use chrono::DateTime;
+   |
+1  + use sqlx::types::chrono::DateTime;
+   |
+
+error[E0412]: cannot find type `Utc` in this scope
+  --> src/models/course.rs:30:37
+   |
+30 |     pub created_at: Option<DateTime<Utc>>,
+   |                                     ^^^ not found in this scope
+   |
+help: consider importing one of these structs
+   |
+1  + use chrono::Utc;
+   |
+1  + use sqlx::types::chrono::Utc;
+   |
+
+error[E0412]: cannot find type `DateTime` in this scope
+  --> src/models/course.rs:31:28
+   |
+31 |     pub updated_at: Option<DateTime<Utc>>,
+   |                            ^^^^^^^^ not found in this scope
+   |
+help: consider importing one of these structs
+   |
+1  + use chrono::DateTime;
+   |
+1  + use sqlx::types::chrono::DateTime;
+   |
+
+error[E0412]: cannot find type `Utc` in this scope
+  --> src/models/course.rs:31:37
+   |
+31 |     pub updated_at: Option<DateTime<Utc>>,
+   |                                     ^^^ not found in this scope
+   |
+help: consider importing one of these structs
+   |
+1  + use chrono::Utc;
+   |
+1  + use sqlx::types::chrono::Utc;
+   |
+
+warning: unused import: `crate::config::Config`
+ --> src/handlers/auth.rs:9:5
+  |
+9 | use crate::config::Config;
+  |     ^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `HttpMessage`
+ --> src/handlers/category.rs:1:47
+  |
+1 | use actix_web::{web, HttpResponse, Responder, HttpMessage};
+  |                                               ^^^^^^^^^^^
+
+warning: unused import: `uuid::Uuid`
+ --> src/handlers/category.rs:3:5
+  |
+3 | use uuid::Uuid;
+  |     ^^^^^^^^^^
+
+warning: unused import: `validator::Validate`
+ --> src/handlers/category.rs:4:5
+  |
+4 | use validator::Validate;
+  |     ^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `CreateCategoryRequest`
+ --> src/handlers/category.rs:5:39
+  |
+5 | use crate::models::course::{Category, CreateCategoryRequest};
+  |                                       ^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::services::auth::Claims`
+ --> src/handlers/category.rs:8:5
+  |
+8 | use crate::services::auth::Claims;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `HttpMessage` and `Responder`
+ --> src/handlers/course.rs:1:36
+  |
+1 | use actix_web::{web, HttpResponse, Responder, HttpMessage};
+  |                                    ^^^^^^^^^  ^^^^^^^^^^^
+
+warning: unused import: `uuid::Uuid`
+ --> src/handlers/course.rs:3:5
+  |
+3 | use uuid::Uuid;
+  |     ^^^^^^^^^^
+
+warning: unused import: `validator::Validate`
+ --> src/handlers/course.rs:4:5
+  |
+4 | use validator::Validate;
+  |     ^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `CreateCourseRequest` and `UpdateCourseRequest`
+ --> src/handlers/course.rs:5:37
+  |
+5 | use crate::models::course::{Course, CreateCourseRequest, UpdateCourseRequest};
+  |                                     ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::services::auth::Claims`
+ --> src/handlers/course.rs:6:5
+  |
+6 | use crate::services::auth::Claims;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `HttpMessage` and `Responder`
+ --> src/handlers/curriculum.rs:1:36
+  |
+1 | use actix_web::{web, HttpResponse, Responder, HttpMessage};
+  |                                    ^^^^^^^^^  ^^^^^^^^^^^
+
+warning: unused import: `uuid::Uuid`
+ --> src/handlers/curriculum.rs:3:5
+  |
+3 | use uuid::Uuid;
+  |     ^^^^^^^^^^
+
+warning: unused import: `validator::Validate`
+ --> src/handlers/curriculum.rs:4:5
+  |
+4 | use validator::Validate;
+  |     ^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `CreateLectureRequest`, `CreateSectionRequest`, and `Lecture`
+ --> src/handlers/curriculum.rs:5:42
+  |
+5 | use crate::models::curriculum::{Section, Lecture, CreateSectionRequest, CreateLectureRequest};
+  |                                          ^^^^^^^  ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::models::course::Course`
+ --> src/handlers/curriculum.rs:6:5
+  |
+6 | use crate::models::course::Course;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::services::auth::Claims`
+ --> src/handlers/curriculum.rs:7:5
+  |
+7 | use crate::services::auth::Claims;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `reqwest::Client`
+ --> src/services/cloudinary.rs:1:5
+  |
+1 | use reqwest::Client;
+  |     ^^^^^^^^^^^^^^^
+
+error[E0599]: no function or associated item named `create_jwt` found for struct `AuthService` in the current scope
+  --> src/handlers/auth.rs:66:30
+   |
+66 |     let token = AuthService::create_jwt(&user.id, &user.role).map_err(|_| AppError::InternalServerError)?;
+   |                              ^^^^^^^^^^ function or associated item not found in `AuthService`
+   |
+  ::: src/services/auth.rs:21:1
+   |
+21 | pub struct AuthService;
+   | ---------------------- function or associated item `create_jwt` not found for this struct
+   |
+help: there is an associated function `generate_jwt` with a similar name
+   |
+66 |     let token = AuthService::generate_jwt(&user.id, &user.role).map_err(|_| AppError::InternalServerError)?;
+   |                              ~~~~~~~~~~~~
+
+error[E0599]: no function or associated item named `create_jwt` found for struct `AuthService` in the current scope
+   --> src/handlers/auth.rs:102:30
+    |
+102 |     let token = AuthService::create_jwt(&user.id, &user.role).map_err(|_| AppError::InternalServerError)?;
+    |                              ^^^^^^^^^^ function or associated item not found in `AuthService`
+    |
+   ::: src/services/auth.rs:21:1
+    |
+21  | pub struct AuthService;
+    | ---------------------- function or associated item `create_jwt` not found for this struct
+    |
+help: there is an associated function `generate_jwt` with a similar name
+    |
+102 |     let token = AuthService::generate_jwt(&user.id, &user.role).map_err(|_| AppError::InternalServerError)?;
+    |                              ~~~~~~~~~~~~
+
+error[E0277]: the trait bound `for<'r> Category: FromRow<'r, _>` is not satisfied
+   --> src/handlers/category.rs:41:36
+    |
+41  |     let categories = query_as::<_, Category>(
+    |                                    ^^^^^^^^ the trait `for<'r> FromRow<'r, _>` is not implemented for `Category`
+    |
+    = help: the following other types implement trait `FromRow<'r, R>`:
+              `()` implements `FromRow<'r, R>`
+              `(T1, T2)` implements `FromRow<'r, R>`
+              `(T1, T2, T3)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5, T6)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5, T6, T7)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5, T6, T7, T8)` implements `FromRow<'r, R>`
+            and 10 others
+note: required by a bound in `sqlx::query_as`
+   --> /Users/elviskudo/.cargo/registry/src/index.crates.io-6f17d22bba15001f/sqlx-core-0.7.4/src/query_as.rs:345:8
+    |
+342 | pub fn query_as<'q, DB, O>(sql: &'q str) -> QueryAs<'q, DB, O, <DB as HasArguments<'q>>::Arguments>
+    |        -------- required by a bound in this function
+...
+345 |     O: for<'r> FromRow<'r, DB::Row>,
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `query_as`
+
+error[E0599]: the method `fetch_all` exists for struct `QueryAs<'_, _, Category, _>`, but its trait bounds were not satisfied
+  --> src/handlers/category.rs:44:6
+   |
+41 |       let categories = query_as::<_, Category>(
+   |  ______________________-
+42 | |         "SELECT * FROM categories"
+43 | |     )
+44 | |     .fetch_all(pool.get_ref())
+   | |     -^^^^^^^^^ method cannot be called on `QueryAs<'_, _, Category, _>` due to unsatisfied trait bounds
+   | |_____|
+   |
+   |
+  ::: src/models/course.rs:4:1
+   |
+4  |   pub struct Category {
+   |   ------------------- doesn't satisfy `Category: FromRow<'r, _>`
+   |
+   = note: the following trait bounds were not satisfied:
+           `Category: FromRow<'r, _>`
+
+error[E0277]: the trait bound `for<'r> Course: FromRow<'r, _>` is not satisfied
+   --> src/handlers/course.rs:41:33
+    |
+41  |     let courses = query_as::<_, Course>(
+    |                                 ^^^^^^ the trait `for<'r> FromRow<'r, _>` is not implemented for `Course`
+    |
+    = help: the following other types implement trait `FromRow<'r, R>`:
+              `()` implements `FromRow<'r, R>`
+              `(T1, T2)` implements `FromRow<'r, R>`
+              `(T1, T2, T3)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5, T6)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5, T6, T7)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5, T6, T7, T8)` implements `FromRow<'r, R>`
+            and 10 others
+note: required by a bound in `sqlx::query_as`
+   --> /Users/elviskudo/.cargo/registry/src/index.crates.io-6f17d22bba15001f/sqlx-core-0.7.4/src/query_as.rs:345:8
+    |
+342 | pub fn query_as<'q, DB, O>(sql: &'q str) -> QueryAs<'q, DB, O, <DB as HasArguments<'q>>::Arguments>
+    |        -------- required by a bound in this function
+...
+345 |     O: for<'r> FromRow<'r, DB::Row>,
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `query_as`
+
+error[E0599]: the method `fetch_all` exists for struct `QueryAs<'_, _, Course, _>`, but its trait bounds were not satisfied
+  --> src/handlers/course.rs:44:6
+   |
+41 |       let courses = query_as::<_, Course>(
+   |  ___________________-
+42 | |         "SELECT * FROM courses WHERE is_published = TRUE"
+43 | |     )
+44 | |     .fetch_all(pool.get_ref())
+   | |     -^^^^^^^^^ method cannot be called on `QueryAs<'_, _, Course, _>` due to unsatisfied trait bounds
+   | |_____|
+   |
+   |
+  ::: src/models/course.rs:19:1
+   |
+19 |   pub struct Course {
+   |   ----------------- doesn't satisfy `Course: FromRow<'r, _>`
+   |
+   = note: the following trait bounds were not satisfied:
+           `Course: FromRow<'r, _>`
+
+error[E0277]: the trait bound `for<'r> Course: FromRow<'r, _>` is not satisfied
+   --> src/handlers/course.rs:70:32
+    |
+70  |     let course = query_as::<_, Course>(
+    |                                ^^^^^^ the trait `for<'r> FromRow<'r, _>` is not implemented for `Course`
+    |
+    = help: the following other types implement trait `FromRow<'r, R>`:
+              `()` implements `FromRow<'r, R>`
+              `(T1, T2)` implements `FromRow<'r, R>`
+              `(T1, T2, T3)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5, T6)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5, T6, T7)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5, T6, T7, T8)` implements `FromRow<'r, R>`
+            and 10 others
+note: required by a bound in `sqlx::query_as`
+   --> /Users/elviskudo/.cargo/registry/src/index.crates.io-6f17d22bba15001f/sqlx-core-0.7.4/src/query_as.rs:345:8
+    |
+342 | pub fn query_as<'q, DB, O>(sql: &'q str) -> QueryAs<'q, DB, O, <DB as HasArguments<'q>>::Arguments>
+    |        -------- required by a bound in this function
+...
+345 |     O: for<'r> FromRow<'r, DB::Row>,
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `query_as`
+
+error[E0599]: the method `fetch_optional` exists for struct `QueryAs<'_, _, Course, _>`, but its trait bounds were not satisfied
+  --> src/handlers/course.rs:74:6
+   |
+70 |       let course = query_as::<_, Course>(
+   |  __________________-
+71 | |         "SELECT * FROM courses WHERE id = $1"
+72 | |     )
+73 | |     .bind(&course_id)
+74 | |     .fetch_optional(pool.get_ref())
+   | |     -^^^^^^^^^^^^^^ method cannot be called on `QueryAs<'_, _, Course, _>` due to unsatisfied trait bounds
+   | |_____|
+   |
+   |
+  ::: src/models/course.rs:19:1
+   |
+19 |   pub struct Course {
+   |   ----------------- doesn't satisfy `Course: FromRow<'r, _>`
+   |
+   = note: the following trait bounds were not satisfied:
+           `Course: FromRow<'r, _>`
+
+error[E0277]: the trait bound `for<'r> Section: FromRow<'r, _>` is not satisfied
+   --> src/handlers/curriculum.rs:68:34
+    |
+68  |     let sections = query_as::<_, Section>(
+    |                                  ^^^^^^^ the trait `for<'r> FromRow<'r, _>` is not implemented for `Section`
+    |
+    = help: the following other types implement trait `FromRow<'r, R>`:
+              `()` implements `FromRow<'r, R>`
+              `(T1, T2)` implements `FromRow<'r, R>`
+              `(T1, T2, T3)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5, T6)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5, T6, T7)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5, T6, T7, T8)` implements `FromRow<'r, R>`
+            and 10 others
+note: required by a bound in `sqlx::query_as`
+   --> /Users/elviskudo/.cargo/registry/src/index.crates.io-6f17d22bba15001f/sqlx-core-0.7.4/src/query_as.rs:345:8
+    |
+342 | pub fn query_as<'q, DB, O>(sql: &'q str) -> QueryAs<'q, DB, O, <DB as HasArguments<'q>>::Arguments>
+    |        -------- required by a bound in this function
+...
+345 |     O: for<'r> FromRow<'r, DB::Row>,
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `query_as`
+
+error[E0599]: the method `fetch_all` exists for struct `QueryAs<'_, _, Section, _>`, but its trait bounds were not satisfied
+  --> src/handlers/curriculum.rs:72:6
+   |
+68 |       let sections = query_as::<_, Section>(
+   |  ____________________-
+69 | |         "SELECT * FROM sections WHERE course_id = $1 ORDER BY order_index ASC"
+70 | |     )
+71 | |     .bind(&course_id)
+72 | |     .fetch_all(pool.get_ref())
+   | |     -^^^^^^^^^ method cannot be called on `QueryAs<'_, _, Section, _>` due to unsatisfied trait bounds
+   | |_____|
+   |
+   |
+  ::: src/models/curriculum.rs:4:1
+   |
+4  |   pub struct Section {
+   |   ------------------ doesn't satisfy `Section: FromRow<'r, _>`
+   |
+   = note: the following trait bounds were not satisfied:
+           `Section: FromRow<'r, _>`
+
+error[E0277]: the trait bound `for<'r> Course: FromRow<'r, _>` is not satisfied
+   --> src/handlers/public_course.rs:68:33
+    |
+68  |     let courses = query_as::<_, Course>(&sql)
+    |                                 ^^^^^^ the trait `for<'r> FromRow<'r, _>` is not implemented for `Course`
+    |
+    = help: the following other types implement trait `FromRow<'r, R>`:
+              `()` implements `FromRow<'r, R>`
+              `(T1, T2)` implements `FromRow<'r, R>`
+              `(T1, T2, T3)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5, T6)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5, T6, T7)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5, T6, T7, T8)` implements `FromRow<'r, R>`
+            and 10 others
+note: required by a bound in `sqlx::query_as`
+   --> /Users/elviskudo/.cargo/registry/src/index.crates.io-6f17d22bba15001f/sqlx-core-0.7.4/src/query_as.rs:345:8
+    |
+342 | pub fn query_as<'q, DB, O>(sql: &'q str) -> QueryAs<'q, DB, O, <DB as HasArguments<'q>>::Arguments>
+    |        -------- required by a bound in this function
+...
+345 |     O: for<'r> FromRow<'r, DB::Row>,
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `query_as`
+
+error[E0599]: the method `fetch_all` exists for struct `QueryAs<'_, _, Course, _>`, but its trait bounds were not satisfied
+  --> src/handlers/public_course.rs:69:10
+   |
+68 |       let courses = query_as::<_, Course>(&sql)
+   |  ___________________-
+69 | |         .fetch_all(pool.get_ref())
+   | |         -^^^^^^^^^ method cannot be called on `QueryAs<'_, _, Course, _>` due to unsatisfied trait bounds
+   | |_________|
+   |
+   |
+  ::: src/models/course.rs:19:1
+   |
+19 |   pub struct Course {
+   |   ----------------- doesn't satisfy `Course: FromRow<'r, _>`
+   |
+   = note: the following trait bounds were not satisfied:
+           `Course: FromRow<'r, _>`
+
+error[E0277]: the trait bound `for<'r> Course: FromRow<'r, _>` is not satisfied
+   --> src/handlers/public_course.rs:95:32
+    |
+95  |     let course = query_as::<_, Course>(
+    |                                ^^^^^^ the trait `for<'r> FromRow<'r, _>` is not implemented for `Course`
+    |
+    = help: the following other types implement trait `FromRow<'r, R>`:
+              `()` implements `FromRow<'r, R>`
+              `(T1, T2)` implements `FromRow<'r, R>`
+              `(T1, T2, T3)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5, T6)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5, T6, T7)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5, T6, T7, T8)` implements `FromRow<'r, R>`
+            and 10 others
+note: required by a bound in `sqlx::query_as`
+   --> /Users/elviskudo/.cargo/registry/src/index.crates.io-6f17d22bba15001f/sqlx-core-0.7.4/src/query_as.rs:345:8
+    |
+342 | pub fn query_as<'q, DB, O>(sql: &'q str) -> QueryAs<'q, DB, O, <DB as HasArguments<'q>>::Arguments>
+    |        -------- required by a bound in this function
+...
+345 |     O: for<'r> FromRow<'r, DB::Row>,
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `query_as`
+
+error[E0599]: the method `fetch_optional` exists for struct `QueryAs<'_, _, Course, _>`, but its trait bounds were not satisfied
+  --> src/handlers/public_course.rs:99:6
+   |
+95 |       let course = query_as::<_, Course>(
+   |  __________________-
+96 | |         "SELECT * FROM courses WHERE slug = $1 AND is_published = TRUE"
+97 | |     )
+98 | |     .bind(&slug)
+99 | |     .fetch_optional(pool.get_ref())
+   | |     -^^^^^^^^^^^^^^ method cannot be called on `QueryAs<'_, _, Course, _>` due to unsatisfied trait bounds
+   | |_____|
+   |
+   |
+  ::: src/models/course.rs:19:1
+   |
+19 |   pub struct Course {
+   |   ----------------- doesn't satisfy `Course: FromRow<'r, _>`
+   |
+   = note: the following trait bounds were not satisfied:
+           `Course: FromRow<'r, _>`
+
+warning: unused variable: `image_data`
+  --> src/services/cloudinary.rs:14:31
+   |
+14 |     pub async fn upload_image(image_data: &[u8], cloudinary_url: &str) -> Result<String, AppError> {
+   |                               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_image_data`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `api_key`
+  --> src/services/cloudinary.rs:28:13
+   |
+28 |         let api_key = creds[0];
+   |             ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_api_key`
+
+warning: unused variable: `api_secret`
+  --> src/services/cloudinary.rs:29:13
+   |
+29 |         let api_secret = creds[1];
+   |             ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_api_secret`
+
+Some errors have detailed explanations: E0277, E0412, E0433, E0599.
+For more information about an error, try `rustc --explain E0277`.
+warning: `lms-rust-api` (bin "lms-rust-api") generated 21 warnings
+error: could not compile `lms-rust-api` (bin "lms-rust-api") due to 51 previous errors; 21 warnings emitted

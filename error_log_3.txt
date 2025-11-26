@@ -1,0 +1,254 @@
+    Checking lms-rust-api v0.1.0 (/Users/elviskudo/Sites/lms-rust-api)
+error[E0412]: cannot find type `HttpRequest` in module `web`
+  --> src/handlers/category.rs:27:20
+   |
+27 |     http_req: web::HttpRequest,
+   |                    ^^^^^^^^^^^ not found in `web`
+   |
+help: consider importing this struct
+   |
+1  + use actix_web::HttpRequest;
+   |
+help: if you import `HttpRequest`, refer to it directly
+   |
+27 -     http_req: web::HttpRequest,
+27 +     http_req: HttpRequest,
+   |
+
+error[E0412]: cannot find type `HttpRequest` in module `web`
+  --> src/handlers/course.rs:27:20
+   |
+27 |     http_req: web::HttpRequest,
+   |                    ^^^^^^^^^^^ not found in `web`
+   |
+help: consider importing this struct
+   |
+1  + use actix_web::HttpRequest;
+   |
+help: if you import `HttpRequest`, refer to it directly
+   |
+27 -     http_req: web::HttpRequest,
+27 +     http_req: HttpRequest,
+   |
+
+error[E0412]: cannot find type `HttpRequest` in module `web`
+   --> src/handlers/course.rs:141:20
+    |
+141 |     http_req: web::HttpRequest,
+    |                    ^^^^^^^^^^^ not found in `web`
+    |
+help: consider importing this struct
+    |
+1   + use actix_web::HttpRequest;
+    |
+help: if you import `HttpRequest`, refer to it directly
+    |
+141 -     http_req: web::HttpRequest,
+141 +     http_req: HttpRequest,
+    |
+
+error[E0412]: cannot find type `HttpRequest` in module `web`
+  --> src/handlers/curriculum.rs:28:20
+   |
+28 |     http_req: web::HttpRequest,
+   |                    ^^^^^^^^^^^ not found in `web`
+   |
+help: consider importing this struct
+   |
+1  + use actix_web::HttpRequest;
+   |
+help: if you import `HttpRequest`, refer to it directly
+   |
+28 -     http_req: web::HttpRequest,
+28 +     http_req: HttpRequest,
+   |
+
+error[E0412]: cannot find type `HttpRequest` in module `web`
+  --> src/handlers/curriculum.rs:91:20
+   |
+91 |     http_req: web::HttpRequest,
+   |                    ^^^^^^^^^^^ not found in `web`
+   |
+help: consider importing this struct
+   |
+1  + use actix_web::HttpRequest;
+   |
+help: if you import `HttpRequest`, refer to it directly
+   |
+91 -     http_req: web::HttpRequest,
+91 +     http_req: HttpRequest,
+   |
+
+warning: unused import: `crate::config::Config`
+ --> src/handlers/auth.rs:9:5
+  |
+9 | use crate::config::Config;
+  |     ^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `Responder`
+ --> src/handlers/course.rs:1:36
+  |
+1 | use actix_web::{web, HttpResponse, Responder, HttpMessage};
+  |                                    ^^^^^^^^^
+
+warning: unused import: `Responder`
+ --> src/handlers/curriculum.rs:1:36
+  |
+1 | use actix_web::{web, HttpResponse, Responder, HttpMessage};
+  |                                    ^^^^^^^^^
+
+warning: unused import: `reqwest::Client`
+ --> src/services/cloudinary.rs:1:5
+  |
+1 | use reqwest::Client;
+  |     ^^^^^^^^^^^^^^^
+
+error[E0599]: no function or associated item named `create_jwt` found for struct `AuthService` in the current scope
+  --> src/handlers/auth.rs:66:30
+   |
+66 |     let token = AuthService::create_jwt(&user.id, &user.role).map_err(|_| AppError::InternalServerError)?;
+   |                              ^^^^^^^^^^ function or associated item not found in `AuthService`
+   |
+  ::: src/services/auth.rs:21:1
+   |
+21 | pub struct AuthService;
+   | ---------------------- function or associated item `create_jwt` not found for this struct
+   |
+help: there is an associated function `generate_jwt` with a similar name
+   |
+66 |     let token = AuthService::generate_jwt(&user.id, &user.role).map_err(|_| AppError::InternalServerError)?;
+   |                              ~~~~~~~~~~~~
+
+error[E0308]: mismatched types
+   --> src/handlers/auth.rs:102:43
+    |
+102 |     let token = AuthService::generate_jwt(&user.id, &user.role).map_err(|_| AppError::InternalServerError)?;
+    |                 ------------------------- ^^^^^^^^ expected `&User`, found `&String`
+    |                 |
+    |                 arguments to this function are incorrect
+    |
+    = note: expected reference `&User`
+               found reference `&std::string::String`
+note: associated function defined here
+   --> src/services/auth.rs:40:12
+    |
+40  |     pub fn generate_jwt(user: &User, secret: &str) -> Result<String, AppError> {
+    |            ^^^^^^^^^^^^ -----------
+
+warning: unused variable: `cat_id`
+  --> src/handlers/public_course.rs:43:17
+   |
+43 |     if let Some(cat_id) = &query.category_id {
+   |                 ^^^^^^ help: if this is intentional, prefix it with an underscore: `_cat_id`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `image_data`
+  --> src/services/cloudinary.rs:14:31
+   |
+14 |     pub async fn upload_image(image_data: &[u8], cloudinary_url: &str) -> Result<String, AppError> {
+   |                               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_image_data`
+
+warning: unused variable: `api_key`
+  --> src/services/cloudinary.rs:28:13
+   |
+28 |         let api_key = creds[0];
+   |             ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_api_key`
+
+warning: unused variable: `api_secret`
+  --> src/services/cloudinary.rs:29:13
+   |
+29 |         let api_secret = creds[1];
+   |             ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_api_secret`
+
+error[E0277]: the trait bound `fn(Data<Pool<Sqlite>>, {type error}, actix_web::web::Json<CreateCategoryRequest>) -> impl futures::Future<Output = Result<impl Responder, AppError>> {create_category}: Handler<_>` is not satisfied
+   --> src/routes/course.rs:11:43
+    |
+11  |                     .route(web::post().to(category::create_category))
+    |                                        -- ^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Handler<_>` is not implemented for fn item `fn(Data<Pool<Sqlite>>, {type error}, ...) -> ... {create_category}`
+    |                                        |
+    |                                        required by a bound introduced by this call
+    |
+note: required by a bound in `Route::to`
+   --> /Users/elviskudo/.cargo/registry/src/index.crates.io-6f17d22bba15001f/actix-web-4.12.0/src/route.rs:212:12
+    |
+210 |     pub fn to<F, Args>(mut self, handler: F) -> Self
+    |            -- required by a bound in this associated function
+211 |     where
+212 |         F: Handler<Args>,
+    |            ^^^^^^^^^^^^^ required by this bound in `Route::to`
+
+error[E0277]: the trait bound `fn(Data<Pool<Sqlite>>, {type error}, actix_web::web::Json<CreateCourseRequest>) -> impl futures::Future<Output = Result<HttpResponse, AppError>> {create_course}: Handler<_>` is not satisfied
+   --> src/routes/course.rs:22:43
+    |
+22  |                     .route(web::post().to(course::create_course))
+    |                                        -- ^^^^^^^^^^^^^^^^^^^^^ the trait `Handler<_>` is not implemented for fn item `fn(Data<Pool<Sqlite>>, {type error}, Json<...>) -> ... {create_course}`
+    |                                        |
+    |                                        required by a bound introduced by this call
+    |
+note: required by a bound in `Route::to`
+   --> /Users/elviskudo/.cargo/registry/src/index.crates.io-6f17d22bba15001f/actix-web-4.12.0/src/route.rs:212:12
+    |
+210 |     pub fn to<F, Args>(mut self, handler: F) -> Self
+    |            -- required by a bound in this associated function
+211 |     where
+212 |         F: Handler<Args>,
+    |            ^^^^^^^^^^^^^ required by this bound in `Route::to`
+
+error[E0277]: the trait bound `fn(actix_web::web::Path<std::string::String>, Data<Pool<Sqlite>>, {type error}, actix_web::web::Json<UpdateCourseRequest>) -> impl futures::Future<Output = Result<HttpResponse, AppError>> {update_course}: Handler<_>` is not satisfied
+   --> src/routes/course.rs:27:42
+    |
+27  |                     .route(web::put().to(course::update_course))
+    |                                       -- ^^^^^^^^^^^^^^^^^^^^^ the trait `Handler<_>` is not implemented for fn item `fn(Path<String>, Data<Pool<Sqlite>>, ..., ...) -> ... {update_course}`
+    |                                       |
+    |                                       required by a bound introduced by this call
+    |
+note: required by a bound in `Route::to`
+   --> /Users/elviskudo/.cargo/registry/src/index.crates.io-6f17d22bba15001f/actix-web-4.12.0/src/route.rs:212:12
+    |
+210 |     pub fn to<F, Args>(mut self, handler: F) -> Self
+    |            -- required by a bound in this associated function
+211 |     where
+212 |         F: Handler<Args>,
+    |            ^^^^^^^^^^^^^ required by this bound in `Route::to`
+
+error[E0277]: the trait bound `fn(Data<Pool<Sqlite>>, {type error}, actix_web::web::Json<CreateSectionRequest>) -> impl futures::Future<Output = Result<HttpResponse, AppError>> {create_section}: Handler<_>` is not satisfied
+   --> src/routes/curriculum.rs:8:39
+    |
+8   |             .route("", web::post().to(curriculum::create_section).wrap(AuthMiddleware { required_role: Some("instructor".to_string()) }))
+    |                                    -- ^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Handler<_>` is not implemented for fn item `fn(Data<Pool<Sqlite>>, {type error}, ...) -> ... {create_section}`
+    |                                    |
+    |                                    required by a bound introduced by this call
+    |
+note: required by a bound in `Route::to`
+   --> /Users/elviskudo/.cargo/registry/src/index.crates.io-6f17d22bba15001f/actix-web-4.12.0/src/route.rs:212:12
+    |
+210 |     pub fn to<F, Args>(mut self, handler: F) -> Self
+    |            -- required by a bound in this associated function
+211 |     where
+212 |         F: Handler<Args>,
+    |            ^^^^^^^^^^^^^ required by this bound in `Route::to`
+
+error[E0277]: the trait bound `fn(Data<Pool<Sqlite>>, {type error}, actix_web::web::Json<CreateLectureRequest>) -> impl futures::Future<Output = Result<HttpResponse, AppError>> {create_lecture}: Handler<_>` is not satisfied
+   --> src/routes/curriculum.rs:13:39
+    |
+13  |             .route("", web::post().to(curriculum::create_lecture).wrap(AuthMiddleware { required_role: Some("instructor".to_string()) }))
+    |                                    -- ^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Handler<_>` is not implemented for fn item `fn(Data<Pool<Sqlite>>, {type error}, ...) -> ... {create_lecture}`
+    |                                    |
+    |                                    required by a bound introduced by this call
+    |
+note: required by a bound in `Route::to`
+   --> /Users/elviskudo/.cargo/registry/src/index.crates.io-6f17d22bba15001f/actix-web-4.12.0/src/route.rs:212:12
+    |
+210 |     pub fn to<F, Args>(mut self, handler: F) -> Self
+    |            -- required by a bound in this associated function
+211 |     where
+212 |         F: Handler<Args>,
+    |            ^^^^^^^^^^^^^ required by this bound in `Route::to`
+
+Some errors have detailed explanations: E0277, E0308, E0412, E0599.
+For more information about an error, try `rustc --explain E0277`.
+warning: `lms-rust-api` (bin "lms-rust-api") generated 8 warnings
+error: could not compile `lms-rust-api` (bin "lms-rust-api") due to 12 previous errors; 8 warnings emitted

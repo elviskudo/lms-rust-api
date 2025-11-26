@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  # api:
+  #   build: .
+  #   ports:
+  #     - "8080:8080"
+  #   environment:
+  #     - DATABASE_URL=sqlite:data/lms.db
+  #     - REDIS_URL=redis://redis:6379
+  #   depends_on:
+  #     - redis
+  #   volumes:
+  #     - ./data:/app/data
+
+volumes:
+  redis_data:
